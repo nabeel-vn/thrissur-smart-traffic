@@ -1,0 +1,5 @@
+approach,timestamp,vehicle_class,count,queue_length
+North,2026-12-02T08:00:00,car,24,4.5
+North,2026-12-02T08:00:00,two_wheeler,41,6.0
+South,2026-12-02T08:00:00,bus,5,2.0
+East,2026-12-02T08:00:00,auto_rickshaw,18,3.5

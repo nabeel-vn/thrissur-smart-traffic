@@ -1,0 +1,152 @@
+{
+  "junction_id": "ASW-01",
+  "display_name": "Aswini Junction",
+  "location_description": "Aswini Junction, Thrissur, Kerala",
+  "status": "existing_study_location",
+  "advisory_only": true,
+  "provenance": {
+    "source_document": "Thrissur Smart Traffic Local Prototype Config (Dec 2026)",
+    "survey_periods": [
+      "REPLACE_WITH_ASW_01_SURVEY_DATE_AND_PEAK_WINDOW"
+    ],
+    "notes": "Advisory prototype geometry and signal parameters for Aswini Junction; verify approach lanes, saturation flows, and crosswalk timings from field survey data."
+  },
+  "approaches": [
+    {
+      "approach_id": "North",
+      "name": "North Approach (Aswini)",
+      "lanes": 2,
+      "approach_width_m": 7.5,
+      "permitted_movements": ["through", "left", "right"],
+      "saturation_flow_pcu_hr": 1850,
+      "camera": {
+        "source_type": "recorded_video",
+        "default_source": "data/videos/aswini_north.mp4",
+        "resolution": [1280, 720],
+        "virtual_counting_line": {
+          "start": [200, 480],
+          "end": [1080, 480],
+          "count_direction": "down"
+        }
+      }
+    },
+    {
+      "approach_id": "South",
+      "name": "South Approach (Aswini)",
+      "lanes": 2,
+      "approach_width_m": 7.5,
+      "permitted_movements": ["through", "left", "right"],
+      "saturation_flow_pcu_hr": 1850,
+      "camera": {
+        "source_type": "recorded_video",
+        "default_source": "data/videos/aswini_south.mp4",
+        "resolution": [1280, 720],
+        "virtual_counting_line": {
+          "start": [200, 480],
+          "end": [1080, 480],
+          "count_direction": "down"
+        }
+      }
+    },
+    {
+      "approach_id": "East",
+      "name": "East Approach (Aswini)",
+      "lanes": 2,
+      "approach_width_m": 7.0,
+      "permitted_movements": ["through", "left", "right"],
+      "saturation_flow_pcu_hr": 1750,
+      "camera": {
+        "source_type": "recorded_video",
+        "default_source": "data/videos/aswini_east.mp4",
+        "resolution": [1280, 720],
+        "virtual_counting_line": {
+          "start": [200, 480],
+          "end": [1080, 480],
+          "count_direction": "down"
+        }
+      }
+    },
+    {
+      "approach_id": "West",
+      "name": "West Approach (Aswini)",
+      "lanes": 2,
+      "approach_width_m": 7.0,
+      "permitted_movements": ["through", "left", "right"],
+      "saturation_flow_pcu_hr": 1750,
+      "camera": {
+        "source_type": "recorded_video",
+        "default_source": "data/videos/aswini_west.mp4",
+        "resolution": [1280, 720],
+        "virtual_counting_line": {
+          "start": [200, 480],
+          "end": [1080, 480],
+          "count_direction": "down"
+        }
+      }
+    }
+  ],
+  "signal_plan": {
+    "cycle_limits_sec": {
+      "min_cycle": 60,
+      "max_cycle": 150,
+      "baseline_fixed_cycle": 90
+    },
+    "phases": [
+      {
+        "phase_id": "P1",
+        "description": "North-South Straight & Left",
+        "served_approaches": ["North", "South"],
+        "allowed_movements": ["through", "left"],
+        "baseline_green_sec": 30,
+        "min_green_sec": 15,
+        "max_green_sec": 55,
+        "amber_sec": 3,
+        "all_red_sec": 2,
+        "pedestrian_crossing": {
+          "concurrent_crosswalks": ["East_Crosswalk", "West_Crosswalk"],
+          "min_pedestrian_green_sec": 12,
+          "clearance_sec": 5
+        }
+      },
+      {
+        "phase_id": "P2",
+        "description": "East-West Straight & Left",
+        "served_approaches": ["East", "West"],
+        "allowed_movements": ["through", "left"],
+        "baseline_green_sec": 30,
+        "min_green_sec": 15,
+        "max_green_sec": 55,
+        "amber_sec": 3,
+        "all_red_sec": 2,
+        "pedestrian_crossing": {
+          "concurrent_crosswalks": ["North_Crosswalk", "South_Crosswalk"],
+          "min_pedestrian_green_sec": 12,
+          "clearance_sec": 5
+        }
+      },
+      {
+        "phase_id": "P3",
+        "description": "Protected Right Turns",
+        "served_approaches": ["North", "South", "East", "West"],
+        "allowed_movements": ["right"],
+        "baseline_green_sec": 15,
+        "min_green_sec": 10,
+        "max_green_sec": 25,
+        "amber_sec": 3,
+        "all_red_sec": 2,
+        "pedestrian_crossing": {
+          "concurrent_crosswalks": [],
+          "min_pedestrian_green_sec": 0,
+          "clearance_sec": 0
+        }
+      }
+    ]
+  },
+  "pcu_weights": {
+    "two_wheeler": 0.5,
+    "auto_rickshaw": 1.0,
+    "car": 1.0,
+    "bus": 3.0,
+    "truck": 3.0
+  }
+}
